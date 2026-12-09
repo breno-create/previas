@@ -72,6 +72,7 @@ O preset é o ponto de partida; a ficha pode trocar o tema (ex.: marca escura e 
 | Avaliações | Visual do widget do Google; carrossel no celular |
 | Ícones | Sprite SVG único no HTML (página ≈ 55–60 KB sem fotos) |
 | Títulos | Palavras com hífen não quebram (ex.: "ar-condicionado") |
+| Imagem que não carrega (09/12/2026) | `onerror` em todas as imagens: foto do topo some e entra o painel de benefícios; foto da galeria some e, se sobrarem menos de 3, a dobra inteira sai (e o link do menu); equipe mostra as iniciais; foto do sobre e de serviço somem; logo vira o nome da empresa em texto. Nada de caixa vazia |
 
 ## Campos novos na ficha
 | Campo | Uso |

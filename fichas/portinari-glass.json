@@ -1,0 +1,116 @@
+{
+ "nome": "Portinari Glass",
+ "nome_curto": "Portinari Glass",
+ "artigo": "a",
+ "nicho": "Vidraçaria alto padrão",
+ "slug": "portinari-glass",
+ "cidade": "Barueri - SP",
+ "regiao": "Alphaville e região",
+ "tema": "premium",
+ "dobras": [
+  "topo",
+  "prova",
+  "servicos",
+  "como_funciona",
+  "sobre",
+  "faq",
+  "chamada",
+  "contato"
+ ],
+ "logo_url": "https://portinariglass.com.br/wp-content/uploads/2024/03/logo-portinari-glass-1.png",
+ "logo_claro": false,
+ "cor1": "",
+ "cor2": "",
+ "whatsapp": "11913639456",
+ "contato_nome": "",
+ "selo": "Showroom em Alphaville",
+ "titulo": "Vidros e espelhos <em>de alto padrão</em> em Alphaville",
+ "subtitulo": "Box de vidro, envidraçamento de sacadas, espelhos, guarda-corpo e coberturas de vidro, com segurança, elegância e acabamento sofisticado.",
+ "chamada_topo": "",
+ "botao": "Solicitar orçamento",
+ "botao_curto": "Orçamento",
+ "micro": "",
+ "nota": "4,8",
+ "total_avaliacoes": 59,
+ "foto_topo": "",
+ "card_titulo": "Por que escolher a Portinari Glass",
+ "beneficios": [
+  "Showroom no Centro Comercial de Alphaville",
+  "Projetos residenciais e corporativos",
+  "Segurança, elegância e qualidade"
+ ],
+ "horario": "",
+ "endereco": "Calçada das Begônias, 33, 1º andar – Centro Comercial de Alphaville, Barueri – SP",
+ "maps_url": "https://maps.google.com/?cid=5980751261619134486",
+ "telefone": "(11) 91363-9456",
+ "instagram": "portinariglassalphaville",
+ "extra_titulo": "Showroom",
+ "extra": "Centro Comercial de Alphaville",
+ "servicos_rotulo": "Soluções",
+ "servicos_titulo": "Vidro que valoriza o seu ambiente",
+ "servicos_texto": "Do banheiro à fachada, soluções em vidro para casas e empresas.",
+ "servicos": [
+  {
+   "nome": "Box de vidro",
+   "texto": "Box para banheiro com roldanas e portas de correr em vidro temperado."
+  },
+  {
+   "nome": "Envidraçamento de sacadas",
+   "texto": "Feche a varanda com vidro e ganhe um ambiente a mais, sem perder a vista."
+  },
+  {
+   "nome": "Espelhos",
+   "texto": "Espelhos sob medida para banheiros, salas, closets e academias."
+  },
+  {
+   "nome": "Guarda-corpo e corrimão",
+   "texto": "Segurança com visual limpo para escadas, mezaninos e sacadas."
+  },
+  {
+   "nome": "Cobertura de vidro",
+   "texto": "Coberturas para áreas externas, pergolados e entradas."
+  },
+  {
+   "nome": "Projetos corporativos",
+   "texto": "Fechamento de ambientes e divisórias de vidro para escritórios."
+  }
+ ],
+ "passos_titulo": "Do primeiro contato à instalação",
+ "passos": [
+  {
+   "titulo": "Chame no WhatsApp",
+   "texto": "Conte o projeto e envie fotos ou a planta do ambiente."
+  },
+  {
+   "titulo": "Receba o orçamento",
+   "texto": "Receba a proposta da nossa equipe comercial."
+  },
+  {
+   "titulo": "Serviço feito",
+   "texto": "Instalação com o acabamento combinado."
+  }
+ ],
+ "avaliacoes": [],
+ "sobre_titulo": "Conheça a Portinari Glass",
+ "sobre_texto": [
+  "A <b>Portinari Glass</b> é especializada em box de vidro, espelhos e guarda-corpos, unindo <b>segurança, elegância e qualidade</b> para transformar ambientes com sofisticação.",
+  "Nosso showroom fica no Centro Comercial de Alphaville. Trabalhamos com ética, transparência e profissionalismo em cada projeto."
+ ],
+ "faq": [
+  {
+   "p": "Onde fica o showroom?",
+   "r": "Calçada das Begônias, 33, 1º andar, no Centro Comercial de Alphaville, em Barueri."
+  },
+  {
+   "p": "Atendem empresas?",
+   "r": "Sim. Fazemos projetos corporativos, como fechamento de ambientes em vidro."
+  },
+  {
+   "p": "Como peço um orçamento?",
+   "r": "Pelo WhatsApp: envie fotos ou medidas do ambiente e o tipo de solução que procura."
+  }
+ ],
+ "cta_titulo": "Vamos falar do seu projeto em vidro?",
+ "cta_texto": "Nossa equipe responde pelo WhatsApp.",
+ "registro_rodape": ""
+}

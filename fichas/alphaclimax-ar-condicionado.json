@@ -1,0 +1,115 @@
+{
+ "nome": "AlphaClímax Ar-Condicionado",
+ "nome_curto": "AlphaClímax",
+ "marca_sub": "Ar-condicionado",
+ "artigo": "a",
+ "nicho": "Ar-condicionado",
+ "slug": "alphaclimax-ar-condicionado",
+ "cidade": "Barueri - SP",
+ "regiao": "Alphaville, Barueri e Grande SP",
+ "tema": "",
+ "dobras": [],
+ "logo_url": "",
+ "cor1": "#14A3DB",
+ "cor2": "#0C2C4A",
+ "whatsapp": "11982888045",
+ "contato_nome": "",
+ "selo": "Atendimento 24 horas",
+ "titulo": "Ar-condicionado em Alphaville <em>com garantia em todos os serviços</em>",
+ "subtitulo": "Instalação, limpeza, higienização, manutenção preventiva e reparo de ar-condicionado em Alphaville, Barueri e região.",
+ "chamada_topo": "Atendimento 24 horas. Chame no WhatsApp.",
+ "botao": "Pedir orçamento sem compromisso",
+ "botao_curto": "Orçamento",
+ "micro": "",
+ "nota": "4,9",
+ "total_avaliacoes": 54,
+ "foto_topo": "",
+ "beneficios": [
+  "Garantia em todos os serviços",
+  "Orçamento sem compromisso",
+  "Atendimento 24 horas"
+ ],
+ "horario": "Atendimento 24 horas",
+ "endereco": "Praça das Rosas, 89 – Alphaville Comercial, Barueri – SP",
+ "maps_url": "https://maps.google.com/?cid=16095705989776630099",
+ "telefone": "(11) 98288-8045",
+ "instagram": "marco_artec",
+ "extra_titulo": "Garantia",
+ "extra": "Em todos os serviços",
+ "servicos_titulo": "Tudo para o seu ar-condicionado",
+ "servicos_texto": "Escolha o serviço e peça o orçamento direto no WhatsApp.",
+ "servicos": [
+  {
+   "nome": "Instalação",
+   "texto": "Instalação de ar-condicionado em casas, apartamentos e empresas."
+  },
+  {
+   "nome": "Limpeza e higienização",
+   "texto": "Limpeza completa para um ar mais saudável."
+  },
+  {
+   "nome": "Manutenção preventiva",
+   "texto": "Revisões e planos de manutenção para evitar quebras."
+  },
+  {
+   "nome": "Reparo",
+   "texto": "Diagnóstico e reparo do sistema."
+  },
+  {
+   "nome": "Troca de filtro e dutos",
+   "texto": "Troca de filtro, substituição de equipamentos e adaptação de dutos."
+  }
+ ],
+ "bairros_titulo": "Onde atendemos",
+ "bairros_texto": "Grande São Paulo e regiões vizinhas.",
+ "bairros": [
+  "Alphaville",
+  "Barueri",
+  "Santana de Parnaíba",
+  "Osasco",
+  "Carapicuíba",
+  "Itapevi",
+  "Cotia",
+  "Cajamar",
+  "Jundiaí",
+  "São Paulo"
+ ],
+ "passos_titulo": "Seu ar funcionando em 3 passos",
+ "passos": [
+  {
+   "titulo": "Chame no WhatsApp",
+   "texto": "Conte o serviço e o modelo do aparelho."
+  },
+  {
+   "titulo": "Receba o orçamento",
+   "texto": "Orçamento sem compromisso, antes de qualquer serviço."
+  },
+  {
+   "titulo": "Serviço feito",
+   "texto": "Serviço feito com garantia."
+  }
+ ],
+ "avaliacoes": [],
+ "sobre_titulo": "Conhecimento e pontualidade",
+ "sobre_texto": [
+  "A <b>AlphaClímax</b> atende Alphaville, Barueri e região com comércio e assistência técnica de ar-condicionado.",
+  "<b>Conhecimento e pontualidade na entrega</b> são a nossa marca, com garantia em todos os serviços."
+ ],
+ "faq": [
+  {
+   "p": "Atendem fora de horário comercial?",
+   "r": "Sim, o atendimento é 24 horas."
+  },
+  {
+   "p": "Os serviços têm garantia?",
+   "r": "Sim, todos os serviços têm garantia."
+  },
+  {
+   "p": "Quais cidades vocês atendem?",
+   "r": "Alphaville, Barueri, Santana de Parnaíba, Osasco, Carapicuíba, Itapevi, Cotia, Cajamar, Jundiaí e São Paulo."
+  }
+ ],
+ "cta_titulo": "Ar-condicionado com problema?",
+ "cta_texto": "Fale com a AlphaClímax pelo WhatsApp, 24 horas.",
+ "registro_rodape": ""
+}

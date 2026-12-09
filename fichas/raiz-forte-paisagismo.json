@@ -1,0 +1,149 @@
+{
+ "nome": "Raiz Forte Paisagismo",
+ "nome_curto": "Raiz Forte",
+ "marca_sub": "Paisagismo",
+ "artigo": "a",
+ "nicho": "Paisagismo",
+ "slug": "raiz-forte-paisagismo",
+ "cidade": "Santana de Parnaíba - SP",
+ "regiao": "Santana de Parnaíba, Alphaville e região",
+ "tema": "",
+ "dobras": [
+  "topo",
+  "prova",
+  "servicos",
+  "galeria",
+  "como_funciona",
+  "diferenciais",
+  "faq",
+  "chamada",
+  "contato"
+ ],
+ "logo_url": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/logo-raiz-forte-branco-1024x378-1.png",
+ "logo_claro": true,
+ "cor1": "#7FA650",
+ "cor2": "#A9C77E",
+ "whatsapp": "11992158315",
+ "contato_nome": "",
+ "selo": "Santana de Parnaíba e região",
+ "titulo": "Revitalize seu ambiente <em>com o poder do verde</em>",
+ "subtitulo": "Projeto, execução e conservação de jardins em Santana de Parnaíba e Alphaville: gramado, jardim vertical, irrigação, decks e pergolados.",
+ "chamada_topo": "",
+ "botao": "Quero um orçamento",
+ "botao_curto": "Orçamento",
+ "micro": "",
+ "nota": "4,8",
+ "total_avaliacoes": 219,
+ "foto_topo": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Restaurante-e-Paisagismo-16.jpg",
+ "foto_legenda": "Projeto Raiz Forte",
+ "beneficios": [
+  "Projeto pensado para cada família",
+  "Do projeto à conservação",
+  "Irrigação e jardim vertical"
+ ],
+ "horario": "Seg a sex, 7h às 17h · sáb, 8h às 16h",
+ "endereco": "Estr. dos Romeiros, 60 – km 40, Votuparim, Santana de Parnaíba – SP",
+ "maps_url": "https://maps.google.com/?cid=6138308071428292710",
+ "telefone": "(11) 99215-8315",
+ "instagram": "raizfortepaisagismo",
+ "extra_titulo": "Serviço",
+ "extra": "Projeto, execução e manutenção",
+ "servicos_rotulo": "Serviços",
+ "servicos_titulo": "Do projeto ao jardim pronto",
+ "servicos_texto": "Escolha o serviço e fale com a nossa equipe pelo WhatsApp.",
+ "servicos": [
+  {
+   "nome": "Projeto paisagístico",
+   "texto": "Projeto e consultoria pensados no seu gosto e no estilo da sua casa."
+  },
+  {
+   "nome": "Execução de jardins",
+   "texto": "Implantação de gramado, jardim, jardim vertical, vasos e jardineiras."
+  },
+  {
+   "nome": "Irrigação",
+   "texto": "Sistemas de irrigação para manter o jardim sempre verde."
+  },
+  {
+   "nome": "Apartamentos e varandas",
+   "texto": "Paisagismo para varandas e áreas internas de apartamento."
+  },
+  {
+   "nome": "Decks e pergolados",
+   "texto": "Montagem de decks, pergolados e quadros vivos."
+  },
+  {
+   "nome": "Conservação de áreas verdes",
+   "texto": "Corte de grama, poda de árvores e arbustos e manutenção contínua."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-5-e1745452884793.jpg"
+  },
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-10.jpg"
+  },
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-9.jpg"
+  },
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-6-e1745453153850.jpg"
+  },
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-8.jpg"
+  },
+  {
+   "src": "https://raizfortepaisagismo.com.br/wp-content/uploads/2025/04/Raiz-Forte-Paisagismo-e-Restaurante-1-e1745453210238.jpeg"
+  }
+ ],
+ "galeria_titulo": "Jardins da Raiz Forte",
+ "galeria_botao": "Quero um jardim assim",
+ "passos_titulo": "Seu jardim em 3 passos",
+ "passos": [
+  {
+   "titulo": "Chame no WhatsApp",
+   "texto": "Conte o espaço e o que imagina. Pode mandar fotos."
+  },
+  {
+   "titulo": "Receba o orçamento",
+   "texto": "Receba a proposta de projeto ou de execução."
+  },
+  {
+   "titulo": "Serviço feito",
+   "texto": "Nossa equipe executa e, se quiser, cuida da manutenção."
+  }
+ ],
+ "avaliacoes": [],
+ "diferenciais": [
+  {
+   "titulo": "Projeto sob medida",
+   "texto": "Levamos em conta o gosto de cada família e o estilo arquitetônico da casa."
+  },
+  {
+   "titulo": "Do projeto à manutenção",
+   "texto": "Projeto, implantação, irrigação e conservação com a mesma equipe."
+  },
+  {
+   "titulo": "Qualquer espaço",
+   "texto": "Do apartamento com varanda ao jardim de grandes áreas."
+  }
+ ],
+ "faq": [
+  {
+   "p": "Fazem só o projeto ou também executam?",
+   "r": "Fazemos os dois: projeto, consultoria e execução, além da conservação depois."
+  },
+  {
+   "p": "Atendem apartamento?",
+   "r": "Sim, fazemos paisagismo para apartamentos e varandas."
+  },
+  {
+   "p": "Qual o horário de atendimento?",
+   "r": "Seg a sex, 7h às 17h, e sáb, 8h às 16h."
+  }
+ ],
+ "cta_titulo": "Vamos deixar o seu espaço mais verde?",
+ "cta_texto": "Fale com a Raiz Forte pelo WhatsApp.",
+ "registro_rodape": ""
+}

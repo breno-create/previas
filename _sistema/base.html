@@ -15,6 +15,18 @@
 :root{--c1:{{ d.cor.c1 }};--c2:{{ d.cor.c2 }};--bt:{{ d.cor.bt }};--bt2:{{ d.cor.bt2 }};--ac:{{ d.cor.ac }};--ac2:{{ d.cor.ac2 }};--acd:{{ d.cor.acd }};--c1d:{{ d.cor.c1d }};--btd:{{ d.cor.btd }};--esc:{{ d.cor.esc }}}
 {{ css }}
 </style>
+<script>
+/* imagem que não carrega some sozinha (sem caixa vazia) */
+function fi(i){var k=i.getAttribute('data-f'),x;
+ if(k==='logo'){x=document.createElement('span');x.className='marca-txt';x.textContent=i.getAttribute('data-nome')||i.alt;i.closest('.marca-img').replaceWith(x);return}
+ if(k==='topo'){x=i.closest('.topo');x.classList.replace('com-foto','sem-foto');i.closest('.topo-foto').remove();x.querySelectorAll('.topo-benef').forEach(function(e){e.remove()});x=x.querySelector('.painel[hidden]');if(x)x.hidden=false;return}
+ if(k==='gal'){var ul=i.closest('ul'),sec=i.closest('section');i.closest('li').remove();var n=ul.children.length;ul.className=ul.className.replace(/\bn\d+\b/,'n'+n);
+  if(n<3){sec.remove();document.querySelectorAll('a[href="#'+sec.id+'"]').forEach(function(a){a.remove()})}return}
+ if(k==='eq'){x=document.createElement('span');x.className='eq-ini';x.setAttribute('aria-hidden','true');x.textContent=i.getAttribute('data-ini')||'';i.replaceWith(x);return}
+ if(k==='sobre'){x=i.closest('.sobre');x.classList.replace('com-foto','sem-foto');i.closest('.sobre-foto').remove();return}
+ if(k==='svc'){x=i.closest('.svc');if(x)x.classList.remove('svc-foto');i.remove();return}
+ i.remove()}
+</script>
 </head>
 <body class="t-{{ d.tema }}">
 {{ sprite() }}
@@ -24,7 +36,7 @@
 <header class="cab" id="cab">
  <div class="w cab-in">
   <a class="marca" href="#topo" aria-label="{{ d.nome }} — início">
-   {% if d.logo_url %}<span class="marca-img{% if d.logo_claro %} claro{% endif %}"><img src="{{ d.logo_url }}" alt="{{ d.nome }}"></span>
+   {% if d.logo_url %}<span class="marca-img{% if d.logo_claro %} claro{% endif %}"><img src="{{ d.logo_url }}" alt="{{ d.nome }}" data-f="logo" data-nome="{{ d.nome_curto }}" onerror="fi(this)"></span>
    {% else %}<span class="marca-txt">{{ d.nome_curto }}</span>{% if d.marca_sub %}<span class="marca-sub">{{ d.marca_sub }}</span>{% endif %}{% endif %}
   </a>
   <nav class="menu" aria-label="Seções">{% for id, rot in d.menu %}<a href="#{{ id }}">{{ rot }}</a>{% endfor %}</nav>
@@ -41,7 +53,7 @@
 <footer class="rod">
  <div class="w rod-in">
   <div class="rod-marca">
-   {% if d.logo_url %}<span class="marca-img rod-logo"><img src="{{ d.logo_url }}" alt="{{ d.nome }}" loading="lazy"></span>{% else %}<span class="marca-txt">{{ d.nome_curto }}</span>{% endif %}
+   {% if d.logo_url %}<span class="marca-img rod-logo"><img src="{{ d.logo_url }}" alt="{{ d.nome }}" loading="lazy" data-f="logo" data-nome="{{ d.nome_curto }}" onerror="fi(this)"></span>{% else %}<span class="marca-txt">{{ d.nome_curto }}</span>{% endif %}
   </div>
   <p class="rod-info">{{ d.nome }}{% if d.razao_social %} · {{ d.razao_social }}{% endif %}{% if d.endereco %}<br>{{ d.endereco }}{% elif d.cidade %}<br>{{ d.cidade }}{% endif %}{% if d.registro_rodape %}<br>{{ d.registro_rodape }}{% endif %}</p>
   <p class="rod-lex">© {{ d.ano }} · Prévia desenvolvida pela Lex Aquila</p>

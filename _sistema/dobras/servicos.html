@@ -4,7 +4,7 @@
   <ol class="svc-l n{{ d.servicos|length }}">
    {% for s in d.servicos %}
    <li class="svc{% if s.foto %} svc-foto{% endif %}{% if loop.first and d.servicos|length in [4, 5, 7] %} svc-1{% endif %}">
-    {% if s.foto %}<img class="svc-img" src="{{ s.foto }}" alt="{{ s.nome }}" loading="lazy">{% endif %}
+    {% if s.foto %}<img class="svc-img" src="{{ s.foto }}" alt="{{ s.nome }}" loading="lazy" data-f="svc" onerror="fi(this)">{% endif %}
     <span class="svc-n" aria-hidden="true">{{ loop.index|romano }}</span>
     <div class="svc-c">
      <h3>{{ s.nome }}</h3>

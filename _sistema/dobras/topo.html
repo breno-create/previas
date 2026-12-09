@@ -20,11 +20,11 @@
    {% if d.foto_topo %}
    <figure class="topo-foto">
     <span class="moldura" aria-hidden="true"></span>
-    <img src="{{ d.foto_topo }}" alt="{{ d.foto_topo_alt or d.nome }}" fetchpriority="high" width="880" height="1040">
+    <img src="{{ d.foto_topo }}" alt="{{ d.foto_topo_alt or d.nome }}" fetchpriority="high" width="880" height="1040" data-f="topo" onerror="fi(this)">
     {% if d.foto_legenda %}<figcaption class="etiqueta">{{ ic('check_selo') }}<span>{{ d.foto_legenda }}</span></figcaption>{% endif %}
    </figure>
-   {% else %}
-   <div class="painel">
+   {% endif %}
+   <div class="painel"{% if d.foto_topo %} hidden{% endif %}>
     <span class="moldura" aria-hidden="true"></span>
     <div class="painel-in">
      <p class="painel-tit">{{ d.card_titulo or ('Por que escolher ' ~ d.o_nome) }}</p>
@@ -36,7 +36,6 @@
      <a class="btn btn-wa painel-btn" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}{{ d.botao_curto or 'Pedir orçamento' }}</a>
     </div>
    </div>
-   {% endif %}
   </div>
  </div>
 </section>

@@ -2,7 +2,7 @@
  <div class="w">
   <div class="tit"><p class="rot">{{ d.galeria_rotulo or 'Projetos' }}</p><h2>{{ d.galeria_titulo or 'Trabalhos entregues' }}</h2>{% if d.galeria_texto %}<p class="tit-txt">{{ d.galeria_texto }}</p>{% endif %}</div>
   <ul class="gal n{{ d.fotos|length }}">
-   {% for f in d.fotos %}<li><a href="{{ f.src }}" data-lupa><img src="{{ f.src }}" alt="{{ f.legenda or ('Trabalho de ' ~ d.nome) }}" loading="lazy">{% if f.legenda %}<span class="gal-leg">{{ f.legenda }}</span>{% endif %}</a></li>{% endfor %}
+   {% for f in d.fotos %}<li><a href="{{ f.src }}" data-lupa><img src="{{ f.src }}" alt="{{ f.legenda or ('Trabalho de ' ~ d.nome) }}" loading="lazy" data-f="gal" onerror="fi(this)">{% if f.legenda %}<span class="gal-leg">{{ f.legenda }}</span>{% endif %}</a></li>{% endfor %}
   </ul>
   {% set cta_txt = d.galeria_botao or 'Quero um projeto assim' %}{% include 'dobras/_cta.html' %}
  </div>

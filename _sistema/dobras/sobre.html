@@ -1,6 +1,6 @@
 <section class="dob sobre {{ d.fundo.get('sobre', '') }} {{ 'com-foto' if d.foto_sobre else 'sem-foto' }}" id="sobre">
  <div class="w sobre-g">
-  {% if d.foto_sobre %}<figure class="sobre-foto"><span class="moldura" aria-hidden="true"></span><img src="{{ d.foto_sobre }}" alt="{{ d.foto_sobre_alt or d.nome }}" loading="lazy"></figure>{% endif %}
+  {% if d.foto_sobre %}<figure class="sobre-foto"><span class="moldura" aria-hidden="true"></span><img src="{{ d.foto_sobre }}" alt="{{ d.foto_sobre_alt or d.nome }}" loading="lazy" data-f="sobre" onerror="fi(this)"></figure>{% endif %}
   <div class="sobre-txt">
    <div class="tit"><p class="rot">{{ d.sobre_rotulo or 'Quem somos' }}</p><h2>{{ d.sobre_titulo or ('Conheça ' ~ d.o_nome) }}</h2></div>
    {% for p in d.sobre_texto %}<p>{{ p|safe }}</p>{% endfor %}

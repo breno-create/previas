@@ -4,7 +4,7 @@
   <ul class="eq-l n{{ d.equipe|length }}">
    {% for p in d.equipe %}
    <li class="eq">
-    {% if p.foto %}<img class="eq-foto" src="{{ p.foto }}" alt="{{ p.nome }}" loading="lazy">{% else %}<span class="eq-ini" aria-hidden="true">{{ p.iniciais }}</span>{% endif %}
+    {% if p.foto %}<img class="eq-foto" src="{{ p.foto }}" alt="{{ p.nome }}" loading="lazy" data-f="eq" data-ini="{{ p.iniciais }}" onerror="fi(this)">{% else %}<span class="eq-ini" aria-hidden="true">{{ p.iniciais }}</span>{% endif %}
     <div class="eq-c"><h3>{{ p.nome }}</h3>{% if p.cargo %}<p>{{ p.cargo }}</p>{% endif %}{% if p.registro %}<span class="eq-reg">{{ p.registro }}</span>{% endif %}</div>
    </li>
    {% endfor %}

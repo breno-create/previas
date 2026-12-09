@@ -1,0 +1,97 @@
+{
+ "nome": "Frio Climax Ar Condicionado",
+ "nome_curto": "Frio Climax",
+ "marca_sub": "Ar-condicionado",
+ "artigo": "a",
+ "nicho": "Ar-condicionado",
+ "slug": "frio-climax",
+ "cidade": "Barueri - SP",
+ "regiao": "Barueri e região",
+ "tema": "",
+ "dobras": [],
+ "logo_url": "https://www.galaxcms.com.br/up_crud_comum/4509/logo-frio-20211118190345.jpg",
+ "cor1": "#1E88E5",
+ "cor2": "#0D2B4E",
+ "whatsapp": "11967290786",
+ "contato_nome": "Elias",
+ "selo": "Barueri e região",
+ "titulo": "Ar-condicionado <em>instalado, limpo e funcionando</em>",
+ "subtitulo": "Instalação, manutenção, conserto e higienização de ar-condicionado residencial e comercial em Barueri.",
+ "chamada_topo": "Toque no botão e peça seu orçamento pelo WhatsApp.",
+ "botao": "Pedir orçamento agora",
+ "botao_curto": "Orçamento",
+ "micro": "",
+ "nota": "4,9",
+ "total_avaliacoes": 137,
+ "foto_topo": "",
+ "beneficios": [
+  "Residencial e comercial",
+  "Higienização antifungos e antibactérias",
+  "Instalação, manutenção e conserto"
+ ],
+ "horario": "Seg a qui, 8h às 18h · sex, 8h às 17h",
+ "endereco": "Barueri – SP",
+ "maps_url": "https://maps.google.com/?cid=17249827683752396469",
+ "telefone": "(11) 96729-0786",
+ "instagram": "",
+ "extra_titulo": "Atende",
+ "extra": "Residências e empresas",
+ "servicos_titulo": "O que o seu ar precisa hoje?",
+ "servicos_texto": "Escolha o serviço e peça o orçamento direto no WhatsApp.",
+ "servicos": [
+  {
+   "nome": "Instalação",
+   "texto": "Instalação de ar-condicionado residencial e comercial."
+  },
+  {
+   "nome": "Manutenção preventiva",
+   "texto": "Revisão completa para o aparelho render mais e durar mais."
+  },
+  {
+   "nome": "Higienização",
+   "texto": "Limpeza completa com produtos antifungos e antibactérias."
+  },
+  {
+   "nome": "Conserto",
+   "texto": "Diagnóstico e conserto de aparelhos residenciais e comerciais."
+  }
+ ],
+ "passos_titulo": "Seu ar funcionando em 3 passos",
+ "passos": [
+  {
+   "titulo": "Chame no WhatsApp",
+   "texto": "Conte o serviço e o modelo do aparelho."
+  },
+  {
+   "titulo": "Receba o orçamento",
+   "texto": "Receba o valor do serviço pelo WhatsApp."
+  },
+  {
+   "titulo": "Serviço feito",
+   "texto": "Combinamos o dia e fazemos o serviço."
+  }
+ ],
+ "avaliacoes": [],
+ "sobre_titulo": "Quem é a Frio Climax",
+ "sobre_texto": [
+  "A <b>Frio Climax</b> cuida de ar-condicionado em Barueri: instalação, manutenção preventiva, higienização e conserto.",
+  "Atendemos <b>residências e empresas</b>, com higienização feita com produtos antifungos e antibactérias."
+ ],
+ "faq": [
+  {
+   "p": "Atendem empresas?",
+   "r": "Sim, atendemos ar-condicionado residencial e comercial."
+  },
+  {
+   "p": "Como peço um orçamento?",
+   "r": "Pelo WhatsApp: informe o serviço, o modelo do aparelho e o bairro."
+  },
+  {
+   "p": "Qual o horário de atendimento?",
+   "r": "Seg a qui, 8h às 18h, e sex, 8h às 17h."
+  }
+ ],
+ "cta_titulo": "Calor não espera. Peça seu orçamento.",
+ "cta_texto": "Fale com a Frio Climax pelo WhatsApp.",
+ "registro_rodape": ""
+}
