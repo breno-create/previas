@@ -1,4 +1,4 @@
-# Sistema de temas + dobras (especificação aprovada pelo Breno em 09/12/2026)
+# Sistema de temas + dobras (especificação aprovada pelo Breno em 09/12/2026 · implementado em 09/12/2026)
 
 Objetivo: cada prévia se adapta ao projeto (visual e seções) **sem aumentar o custo por página**. A ficha JSON ganha só `"tema"` e `"dobras"`.
 
@@ -10,7 +10,9 @@ Objetivo: cada prévia se adapta ao projeto (visual e seções) **sem aumentar o
 | `dobras/<nome>.html` | Um bloco Jinja por seção, independente, com `id` próprio |
 | `presets.json` | Tema + ordem de dobras padrão por nicho |
 | `montar.py` | Mesma interface de hoje (`python3 montar.py fichas/x.json`). Se a ficha não trouxer `dobras`, usa o preset do nicho. **Remove automaticamente a dobra sem dado** (ex.: `galeria` sem `fotos`). Inline o CSS do tema no HTML final (arquivo único) |
-| `molde.html` | Antigo: manter até o novo estar testado, depois apagar |
+| `temas/_comum.css` | Estrutura comum (grade, celular primeiro, barra fixa, botão flutuante); o tema veste por cima |
+| `teste/gerar.py` | Gera as ilustrações SVG usadas só pelas fichas de teste |
+| ~~`molde.html`~~ | Removido após o teste dos 4 temas (fica no histórico do Git) |
 
 ## Temas
 | Tema | Referência | Visual |
@@ -58,3 +60,38 @@ O preset é o ponto de partida; a ficha pode trocar o tema (ex.: marca escura e 
 3. Publicar só `_sistema/` + fichas de teste (não publicar páginas de teste) em um único commit via Composio `GITHUB_COMMIT_MULTIPLE_FILES` (repo `breno-create/previas`, branch `main`).
 4. Atualizar `PROCESSO.md` (passo 7: preencher `tema`/`dobras` ou deixar o preset) e `fichas/_exemplo.json`.
 5. Entregar ao Breno as 4 capturas de computador lado a lado.
+
+## Como ficou (implementação)
+| Item | Comportamento |
+|---|---|
+| Cores | `montar.py` calcula: texto do botão (`--bt`), cor da marca legível em fundo claro (`--ac`, contraste ≥ 4,5) e em fundo escuro (`--acd`), botão em fundo escuro (`--c1d`) |
+| Fundos | Premium e técnico alternam escuro/claro por dobra; clínica e moderno alternam branco/suave automaticamente conforme a ordem |
+| Chamada + contato | Se `contato` vier logo depois de `chamada`, os dois viram um bloco só (texto + lista de contatos lado a lado) |
+| Serviços | Premium: cartões com algarismo romano · Técnico: o 1º vira destaque escuro quando há 4, 5 ou 7 serviços · Moderno: mosaico com 5 serviços · Clínica: cartões com etiquetas (`itens`) |
+| Galeria | 3 a 6 fotos; mosaico sem buracos no computador, carrossel no celular, clique amplia |
+| Avaliações | Visual do widget do Google; carrossel no celular |
+| Ícones | Sprite SVG único no HTML (página ≈ 55–60 KB sem fotos) |
+| Títulos | Palavras com hífen não quebram (ex.: "ar-condicionado") |
+
+## Campos novos na ficha
+| Campo | Uso |
+|---|---|
+| `tema`, `dobras` | Vazios = preset do nicho |
+| `artigo` | "a" ou "o" antes do nome curto nos títulos automáticos |
+| `nome_curto`, `marca_sub` | Nome no cabeçalho e linha fina abaixo (quando não há logo) |
+| `logo_claro` | `true` se o logo funciona sobre fundo escuro (premium) |
+| `regiao` | Área atendida (faixa de destaques e painel do topo) |
+| `chamada_topo`, `micro` | Frase de chamada acima do botão e texto curto abaixo dos botões |
+| `foto_legenda` | Etiqueta sobre a foto do topo |
+| `extra_titulo`, `extra` | 4º item da faixa de destaques |
+| `servicos[].itens`, `servicos[].foto`, `servicos[].botao` | Etiquetas, foto e texto do botão de cada serviço |
+| `catalogo[].aba`, `catalogo[].itens[]` (texto ou `{nome, texto}`) | Abas do catálogo; cada item tem botão de WhatsApp com mensagem própria |
+| `fotos[]` (texto ou `{src, legenda}`) | Galeria |
+| `avaliacoes[].quando` | "há 2 meses" etc., como no Google |
+| `equipe[]` `{nome, cargo, registro, foto}` | Sem foto, mostra as iniciais |
+| `sobre_texto[]` (aceita `<b>`), `foto_sobre` | Quem somos |
+| `registro_rodape` | Linha extra no rodapé (ex.: responsável técnico + CRO/CRM) |
+| `*_titulo`, `*_texto`, `*_rotulo`, `*_botao` | Personalizam títulos e botões de cada dobra |
+
+## Teste (09/12/2026)
+4 fichas fictícias em `fichas/_teste-<tema>.json`, capturadas em 1440 px e 390 px, com e sem foto no topo: sem rolagem lateral, sem erro no console. Para ver uma localmente: `python3 _sistema/teste/gerar.py` (ilustrações) e `python3 _sistema/montar.py fichas/_teste-premium.json` (gera `_teste-premium/`). Não publicar as páginas de teste nem os SVGs gerados.

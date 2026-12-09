@@ -9,9 +9,10 @@ Todo dia útil: escolher **5 empresas** com site fraco na Grande São Paulo (DDD
 | Item | Local |
 |---|---|
 | Repositório | GitHub `breno-create/previas`, branch `main` (publicar via Composio: `GITHUB_COMMIT_MULTIPLE_FILES`) |
-| Molde | `_sistema/molde.html` (Jinja2) |
+| Temas e dobras | `_sistema/base.html` + `_sistema/temas/<tema>.css` + `_sistema/dobras/<dobra>.html` (ver `DOBRAS.md`) |
+| Presets por nicho | `_sistema/presets.json` |
 | Montagem | `_sistema/montar.py` (`pip install jinja2 --break-system-packages`) |
-| Ficha de exemplo | `fichas/_exemplo.json` |
+| Ficha de exemplo | `fichas/_exemplo.json` (fichas de teste por tema: `fichas/_teste-<tema>.json`) |
 | Controle (evita repetir empresa) | `controle.csv` |
 | Endereço público | `https://previa.lexaquila.com.br/<slug>/` (ex.: `/fernando-ar-condicionado/`, sem código, nome amigável) |
 
@@ -42,8 +43,8 @@ Motivo: o dono atende o próprio WhatsApp, cada cliente vale muito e os sites co
 4. Abrir só o site das ~8 melhores (WebFetch) pedindo: textos principais, serviços, cores, URL absoluta do logo, se tem botão de WhatsApp, se parece antigo / ruim no celular, nome do dono se aparecer.
 5. Nota de 0 a 10: avaliações fortes (3) · serviço caro (2) · site fraco (3) · sem botão de WhatsApp (1) · Instagram ativo (1). Escolher as **5 maiores**.
 6. Pegar até 6 avaliações reais com texto (Composio `GOOGLE_MAPS_GET_PLACE_DETAILS`, campo `reviews`). Nunca inventar.
-7. Escrever a ficha JSON de cada uma em `fichas/<slug>.json` seguindo o exemplo.
-8. Rodar `python3 _sistema/montar.py fichas/<arquivo>.json` → gera `<slug>/index.html` e a mensagem.
+7. Escrever a ficha JSON de cada uma em `fichas/<slug>.json` seguindo o exemplo. `tema` e `dobras`: deixar vazios para usar o preset do nicho; trocar só quando fizer sentido (ex.: marca escura e sofisticada → `"tema":"premium"`). Preencher o máximo de campos reais (foto_topo, fotos, bairros, equipe…): dobra sem dado sai sozinha.
+8. Rodar `python3 _sistema/montar.py fichas/<arquivo>.json` → gera `<slug>/index.html` (arquivo único, CSS embutido) e imprime tema, dobras usadas, dobras removidas e a mensagem.
 9. Publicar em **um único commit**: as 5 páginas + 5 fichas + `controle.csv` atualizado.
 10. Apagar (no mesmo commit) as pastas de prévia listadas no `controle.csv` com mais de 15 dias e status diferente de `fechou`.
 
@@ -53,7 +54,9 @@ Motivo: o dono atende o próprio WhatsApp, cada cliente vale muito e os sites co
 - Título com benefício + `<em>` no trecho principal. Subtítulo com serviço + região.
 - Nunca inventar números, anos de mercado, garantias ou depoimentos. Sem dado = tirar o item.
 - Botões levam ao WhatsApp **da própria empresa**.
-- Cor 1 = cor principal do logo/site (se for muito clara, usar um tom mais escuro dela). Cor 2 = cor de apoio.
+- Cor 1 = cor principal do logo/site (pode ser clara: o montador calcula a cor do texto do botão e versões legíveis em fundo claro/escuro). Cor 2 = cor de apoio (no tema técnico, a cor 2 escura vira o fundo do topo).
+- Logo: `logo_url` absoluto. No tema premium (cabeçalho escuro) o logo ganha uma placa branca; se o logo já for claro, usar `"logo_claro": true`.
+- `artigo`: "a" ou "o" conforme o nome ("a Clínica…", "o Ateliê…").
 
 ## Entrega ao Breno (resposta final)
 Tabela: empresa · nicho · cidade · nota/avaliações · por que foi escolhida · link da prévia · **link de envio** (o `link_envio` do script, que abre o WhatsApp da empresa já com a mensagem). Mensagem assinada "Breno, da Lex Aquila".

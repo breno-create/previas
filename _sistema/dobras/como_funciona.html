@@ -1,0 +1,7 @@
+<section class="dob como {{ d.fundo.get('como_funciona', '') }}" id="como_funciona">
+ <div class="w">
+  <div class="tit"><p class="rot">Como funciona</p><h2>{{ d.passos_titulo or 'Do primeiro contato ao serviço pronto' }}</h2></div>
+  <ol class="passos" style="--np:{{ d.passos[:4]|length }}">{% for p in d.passos[:4] %}<li><span class="passo-n">{{ loop.index }}</span><div><h3>{{ p.titulo }}</h3><p>{{ p.texto }}</p></div></li>{% endfor %}</ol>
+  {% set cta_txt = d.botao %}{% include 'dobras/_cta.html' %}
+ </div>
+</section>

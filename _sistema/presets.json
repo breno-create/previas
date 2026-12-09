@@ -1,0 +1,58 @@
+{
+  "_leia": "Tema e ordem de dobras padrão por nicho. A ficha pode trocar com \"tema\" e \"dobras\". Palavras-chave comparadas sem acento e em minúsculas contra o campo \"nicho\" da ficha.",
+  "presets": [
+    {
+      "nome": "servicos-tecnicos",
+      "tema": "tecnico",
+      "palavras": ["ar-condicionado", "ar condicionado", "climatiza", "refrigera", "energia solar", "solar", "fotovolta", "vidra", "box", "esquadria", "aluminio", "container", "conteiner", "locacao de equipamento", "serralheria", "dedetiza", "eletric", "hidraul"],
+      "dobras": ["topo", "prova", "servicos", "bairros", "como_funciona", "avaliacoes", "sobre", "faq", "chamada", "contato"]
+    },
+    {
+      "nome": "casa-alto-padrao",
+      "tema": "premium",
+      "palavras": ["movei", "planejad", "marcenaria", "piscina", "paisagi", "jardin", "cortina", "persiana", "automacao", "marmoraria", "interiores", "arquitetura"],
+      "dobras": ["topo", "prova", "servicos", "galeria", "como_funciona", "avaliacoes", "diferenciais", "faq", "chamada", "contato"]
+    },
+    {
+      "nome": "saude-bem-estar",
+      "tema": "clinica",
+      "palavras": ["clinica", "estetica", "odonto", "dentist", "dental", "pet", "veterin", "nutri", "fisio", "dermato", "consultorio", "laborator", "psicolog"],
+      "dobras": ["topo", "prova", "servicos", "catalogo", "equipe", "avaliacoes", "como_funciona", "faq", "chamada", "contato"]
+    }
+  ],
+  "padrao": {
+    "nome": "outros",
+    "tema": "moderno",
+    "dobras": ["topo", "prova", "servicos", "como_funciona", "avaliacoes", "diferenciais", "faq", "chamada", "contato"]
+  },
+  "temas": {
+    "premium": {
+      "fontes": "family=Marcellus&family=Manrope:wght@400;500;600;700;800",
+      "cor1": "#C9A45C",
+      "cor2": "#E2BE77",
+      "fundo_escuro": "#0B1B30",
+      "theme_color": "#0B1B30"
+    },
+    "clinica": {
+      "fontes": "family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700",
+      "cor1": "#1D7A8C",
+      "cor2": "#7CC4CF",
+      "fundo_escuro": "#12313A",
+      "theme_color": "#ffffff"
+    },
+    "tecnico": {
+      "fontes": "family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700",
+      "cor1": "#F2A900",
+      "cor2": "#1E4E8C",
+      "fundo_escuro": "#14171C",
+      "theme_color": "#14171C"
+    },
+    "moderno": {
+      "fontes": "family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800",
+      "cor1": "#2F5BEA",
+      "cor2": "#22C3E6",
+      "fundo_escuro": "#101828",
+      "theme_color": "#ffffff"
+    }
+  }
+}

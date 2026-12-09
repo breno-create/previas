@@ -1,0 +1,6 @@
+<section class="dob contato {{ d.fundo.get('contato', '') }}" id="contato">
+ <div class="w">
+  <div class="tit tit-c"><p class="rot">Contato</p><h2>{{ d.contato_titulo or ('Fale com ' ~ d.o_nome) }}</h2></div>
+  {% include 'dobras/_contatos.html' %}
+ </div>
+</section>

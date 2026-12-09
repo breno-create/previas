@@ -1,0 +1,13 @@
+<section class="dob equipe {{ d.fundo.get('equipe', '') }}" id="equipe">
+ <div class="w">
+  <div class="tit"><p class="rot">{{ d.equipe_rotulo or 'Equipe' }}</p><h2>{{ d.equipe_titulo or 'Quem vai cuidar de você' }}</h2>{% if d.equipe_texto %}<p class="tit-txt">{{ d.equipe_texto }}</p>{% endif %}</div>
+  <ul class="eq-l n{{ d.equipe|length }}">
+   {% for p in d.equipe %}
+   <li class="eq">
+    {% if p.foto %}<img class="eq-foto" src="{{ p.foto }}" alt="{{ p.nome }}" loading="lazy">{% else %}<span class="eq-ini" aria-hidden="true">{{ p.iniciais }}</span>{% endif %}
+    <div class="eq-c"><h3>{{ p.nome }}</h3>{% if p.cargo %}<p>{{ p.cargo }}</p>{% endif %}{% if p.registro %}<span class="eq-reg">{{ p.registro }}</span>{% endif %}</div>
+   </li>
+   {% endfor %}
+  </ul>
+ </div>
+</section>

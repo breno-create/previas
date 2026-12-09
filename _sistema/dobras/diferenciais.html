@@ -1,0 +1,7 @@
+<section class="dob diferenciais {{ d.fundo.get('diferenciais', '') }}" id="diferenciais">
+ <div class="w">
+  <div class="tit"><p class="rot">Diferenciais</p><h2>{{ d.diferenciais_titulo or ('Por que escolher ' ~ d.o_nome) }}</h2></div>
+  <ul class="dif-l n{{ d.diferenciais|length }}">{% for f in d.diferenciais %}<li><span class="dif-m" aria-hidden="true">{{ ic('ok') }}</span><h3>{{ f.titulo }}</h3>{% if f.texto %}<p>{{ f.texto }}</p>{% endif %}</li>{% endfor %}</ul>
+  {% set cta_txt = d.botao %}{% include 'dobras/_cta.html' %}
+ </div>
+</section>

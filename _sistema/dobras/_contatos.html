@@ -1,0 +1,7 @@
+<ul class="ct-l">
+ <li><a href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}<div><small>WhatsApp</small><b>{{ d.whatsapp_exibir or d.telefone or 'Chamar no WhatsApp' }}</b></div>{{ ic('seta_d', 'ct-seta') }}</a></li>
+ {% if d.tel_link %}<li><a href="{{ d.tel_link }}">{{ ic('tel') }}<div><small>Telefone</small><b>{{ d.telefone }}</b></div>{{ ic('seta_d', 'ct-seta') }}</a></li>{% endif %}
+ {% if d.endereco %}<li>{% if d.maps_url %}<a href="{{ d.maps_url }}" target="_blank" rel="noopener">{% else %}<span class="ct-sem">{% endif %}{{ ic('pin') }}<div><small>{{ 'Como chegar' if d.maps_url else 'Endereço' }}</small><b>{{ d.endereco }}</b></div>{% if d.maps_url %}{{ ic('seta_d', 'ct-seta') }}</a>{% else %}</span>{% endif %}</li>{% endif %}
+ {% if d.horario %}<li><span class="ct-sem">{{ ic('relogio') }}<div><small>Horário</small><b>{{ d.horario }}</b></div></span></li>{% endif %}
+ {% if d.instagram %}<li><a href="https://instagram.com/{{ d.instagram }}" target="_blank" rel="noopener">{{ ic('insta') }}<div><small>Instagram</small><b>@{{ d.instagram }}</b></div>{{ ic('seta_d', 'ct-seta') }}</a></li>{% endif %}
+</ul>

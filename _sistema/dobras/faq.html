@@ -1,0 +1,9 @@
+<section class="dob faq {{ d.fundo.get('faq', '') }}" id="faq">
+ <div class="w faq-g">
+  <div class="tit"><p class="rot">Dúvidas</p><h2>{{ d.faq_titulo or 'Perguntas frequentes' }}</h2>{% if d.faq_texto %}<p class="tit-txt">{{ d.faq_texto }}</p>{% endif %}</div>
+  <div class="faq-l">
+   {% for q in d.faq %}<details{% if loop.first %} open{% endif %}><summary><span>{{ q.p }}</span><i aria-hidden="true">{{ ic('mais') }}</i></summary><p>{{ q.r }}</p></details>{% endfor %}
+   {% set cta_txt = d.faq_botao or 'Tirar uma dúvida no WhatsApp' %}{% include 'dobras/_cta.html' %}
+  </div>
+ </div>
+</section>

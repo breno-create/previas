@@ -1,0 +1,6 @@
+<section class="dob pagamento {{ d.fundo.get('pagamento', '') }}" id="pagamento">
+ <div class="w pag-g">
+  <div class="tit"><p class="rot">{{ d.pagamento_rotulo or 'Pagamento' }}</p><h2>{{ d.pagamento_titulo or 'Convênios e formas de pagamento' }}</h2>{% if d.pagamento_texto %}<p class="tit-txt">{{ d.pagamento_texto }}</p>{% endif %}</div>
+  <ul class="pag-l">{% for p in d.pagamento %}<li>{{ ic('cartao') }}{{ p }}</li>{% endfor %}</ul>
+ </div>
+</section>

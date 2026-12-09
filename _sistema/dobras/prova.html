@@ -1,0 +1,8 @@
+<section class="dob prova {{ d.fundo.get('prova', '') }}" id="prova" aria-label="Destaques">
+ <ul class="w prova-l">
+  <li class="prova-nota">{{ ic('google') }}<div><b>{{ d.nota }} {{ estrelas(5) }}</b><span>{% if d.total_avaliacoes %}{{ d.total_avaliacoes }} avaliações no Google{% else %}Nota no Google{% endif %}</span></div></li>
+  {% if d.horario %}<li>{{ ic('relogio') }}<div><b>Horário</b><span>{{ d.horario }}</span></div></li>{% endif %}
+  {% if d.endereco or d.regiao %}<li>{{ ic('pin') }}<div><b>{{ 'Atendimento' if d.regiao else 'Endereço' }}</b><span>{{ d.regiao or d.endereco }}</span></div></li>{% endif %}
+  {% if d.extra %}<li>{{ ic('escudo') }}<div><b>{{ d.extra_titulo or 'Destaque' }}</b><span>{{ d.extra }}</span></div></li>{% endif %}
+ </ul>
+</section>

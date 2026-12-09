@@ -1,0 +1,17 @@
+<section class="dob catalogo {{ d.fundo.get('catalogo', '') }}" id="catalogo">
+ <div class="w">
+  <div class="tit"><p class="rot">{{ d.catalogo_rotulo or 'Tratamentos' }}</p><h2>{{ d.catalogo_titulo or 'Tudo o que você encontra aqui' }}</h2>{% if d.catalogo_texto %}<p class="tit-txt">{{ d.catalogo_texto }}</p>{% endif %}</div>
+  <div class="cat" data-abas>
+   <div class="cat-abas" role="tablist" aria-label="Categorias">
+    {% for a in d.catalogo %}{% if a.itens %}<button type="button" role="tab" id="aba-{{ a.id }}" aria-controls="pn-{{ a.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ a.aba }}<small>{{ a.itens|length }}</small></button>{% endif %}{% endfor %}
+   </div>
+   {% for a in d.catalogo %}{% if a.itens %}
+   <div class="cat-painel" role="tabpanel" id="pn-{{ a.id }}" aria-labelledby="aba-{{ a.id }}"{% if not loop.first %} hidden{% endif %}>
+    <ul class="cat-l">
+     {% for it in a.itens %}<li><div><b>{{ it.nome }}</b>{% if it.texto %}<span>{{ it.texto }}</span>{% endif %}</div><a href="{{ it.link }}" target="_blank" rel="noopener" aria-label="{{ d.catalogo_botao or 'Agendar' }}: {{ it.nome }}">{{ ic('wa') }}<span>{{ d.catalogo_botao or 'Agendar' }}</span></a></li>{% endfor %}
+    </ul>
+   </div>
+   {% endif %}{% endfor %}
+  </div>
+ </div>
+</section>

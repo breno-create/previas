@@ -1,0 +1,42 @@
+<section class="dob topo {{ d.fundo.get('topo', '') }} {{ 'com-foto' if d.foto_topo else 'sem-foto' }}" id="topo">
+ <div class="topo-fundo" aria-hidden="true"></div>
+ <div class="w topo-g">
+  <div class="topo-txt">
+   <div class="selos">
+    {% if d.nota %}<span class="selo">{{ estrelas(5) }}<span><b>{{ d.nota }}</b>{% if d.total_avaliacoes %} · {{ d.total_avaliacoes }} avaliações no Google{% else %} no Google{% endif %}</span></span>{% endif %}
+    {% if d.selo %}<span class="selo">{{ ic('pin') }}<span>{{ d.selo }}</span></span>{% endif %}
+   </div>
+   <h1>{{ d.titulo|safe }}</h1>
+   <p class="topo-sub">{{ d.subtitulo }}</p>
+   {% if d.chamada_topo %}<p class="topo-cue">{{ d.chamada_topo }}</p>{% endif %}
+   <div class="topo-acoes">
+    <a class="btn btn-wa btn-g" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}{{ d.botao }}</a>
+    {% if d.micro %}<p class="micro">{{ ic('relogio') }}{{ d.micro }}</p>{% endif %}
+   </div>
+   {% if d.tel_link %}<a class="ligar" href="{{ d.tel_link }}">{{ ic('tel') }}Prefere ligar? {{ d.telefone }}</a>{% endif %}
+   {% if d.foto_topo and d.beneficios %}<ul class="topo-benef">{% for b in d.beneficios[:3] %}<li>{{ ic('ok') }}{{ b }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div class="topo-vis">
+   {% if d.foto_topo %}
+   <figure class="topo-foto">
+    <span class="moldura" aria-hidden="true"></span>
+    <img src="{{ d.foto_topo }}" alt="{{ d.foto_topo_alt or d.nome }}" fetchpriority="high" width="880" height="1040">
+    {% if d.foto_legenda %}<figcaption class="etiqueta">{{ ic('check_selo') }}<span>{{ d.foto_legenda }}</span></figcaption>{% endif %}
+   </figure>
+   {% else %}
+   <div class="painel">
+    <span class="moldura" aria-hidden="true"></span>
+    <div class="painel-in">
+     <p class="painel-tit">{{ d.card_titulo or ('Por que escolher ' ~ d.o_nome) }}</p>
+     <ul class="lista-ok">{% for b in d.beneficios %}<li>{{ ic('ok') }}<span>{{ b }}</span></li>{% endfor %}</ul>
+     {% if d.horario or d.selo %}<div class="painel-rod">
+      {% if d.horario %}<span>{{ ic('relogio') }}{{ d.horario }}</span>{% endif %}
+      {% if d.regiao %}<span>{{ ic('pin') }}{{ d.regiao }}</span>{% endif %}
+     </div>{% endif %}
+     <a class="btn btn-wa painel-btn" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}{{ d.botao_curto or 'Pedir orçamento' }}</a>
+    </div>
+   </div>
+   {% endif %}
+  </div>
+ </div>
+</section>

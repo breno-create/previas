@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ d.nome }}{% if d.titulo_aba %} | {{ d.titulo_aba }}{% endif %}</title>
+<meta name="description" content="{{ d.subtitulo }}">
+<meta name="theme-color" content="{{ d.theme_color }}">
+{% if d.foto_topo %}<meta property="og:image" content="{{ d.foto_topo }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{{ d.fontes }}&display=swap" rel="stylesheet">
+{% if d.foto_topo %}<link rel="preload" as="image" href="{{ d.foto_topo }}">{% endif %}
+<style>
+:root{--c1:{{ d.cor.c1 }};--c2:{{ d.cor.c2 }};--bt:{{ d.cor.bt }};--bt2:{{ d.cor.bt2 }};--ac:{{ d.cor.ac }};--ac2:{{ d.cor.ac2 }};--acd:{{ d.cor.acd }};--c1d:{{ d.cor.c1d }};--btd:{{ d.cor.btd }};--esc:{{ d.cor.esc }}}
+{{ css }}
+</style>
+</head>
+<body class="t-{{ d.tema }}">
+{{ sprite() }}
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="previa"><b>Prévia de proposta</b> criada pela Lex Aquila <span>·</span> não é o site oficial</div>
+
+<header class="cab" id="cab">
+ <div class="w cab-in">
+  <a class="marca" href="#topo" aria-label="{{ d.nome }} — início">
+   {% if d.logo_url %}<span class="marca-img{% if d.logo_claro %} claro{% endif %}"><img src="{{ d.logo_url }}" alt="{{ d.nome }}"></span>
+   {% else %}<span class="marca-txt">{{ d.nome_curto }}</span>{% if d.marca_sub %}<span class="marca-sub">{{ d.marca_sub }}</span>{% endif %}{% endif %}
+  </a>
+  <nav class="menu" aria-label="Seções">{% for id, rot in d.menu %}<a href="#{{ id }}">{{ rot }}</a>{% endfor %}</nav>
+  <a class="btn btn-cab" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}<span class="so-pc">{{ d.botao_curto or 'Pedir orçamento' }}</span><span class="so-cel">WhatsApp</span></a>
+ </div>
+</header>
+
+<main id="conteudo">
+{% for b in dobras %}
+{% include 'dobras/' ~ b ~ '.html' %}
+{% endfor %}
+</main>
+
+<footer class="rod">
+ <div class="w rod-in">
+  <div class="rod-marca">
+   {% if d.logo_url %}<span class="marca-img rod-logo"><img src="{{ d.logo_url }}" alt="{{ d.nome }}" loading="lazy"></span>{% else %}<span class="marca-txt">{{ d.nome_curto }}</span>{% endif %}
+  </div>
+  <p class="rod-info">{{ d.nome }}{% if d.razao_social %} · {{ d.razao_social }}{% endif %}{% if d.endereco %}<br>{{ d.endereco }}{% elif d.cidade %}<br>{{ d.cidade }}{% endif %}{% if d.registro_rodape %}<br>{{ d.registro_rodape }}{% endif %}</p>
+  <p class="rod-lex">© {{ d.ano }} · Prévia desenvolvida pela Lex Aquila</p>
+ </div>
+</footer>
+
+<div class="barra" role="complementary" aria-label="Contato rápido">
+ <a class="btn btn-wa" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}{{ d.botao_barra or d.botao }}</a>
+ {% if d.tel_link %}<a class="barra-tel" href="{{ d.tel_link }}" aria-label="Ligar para {{ d.telefone }}">{{ ic('tel') }}</a>{% endif %}
+</div>
+<a class="flutuante" href="{{ d.wa_link }}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{{ ic('wa') }}</a>
+
+{% if 'galeria' in dobras %}
+<dialog class="lupa" id="lupa" aria-label="Foto ampliada"><button class="lupa-x" type="button" aria-label="Fechar">{{ ic('fechar') }}</button><img alt=""></dialog>
+{% endif %}
+<script>
+(function(){
+ var c=document.getElementById('cab');
+ function s(){c.classList.toggle('rolou',window.scrollY>8)}addEventListener('scroll',s,{passive:true});s();
+ document.querySelectorAll('[data-abas]').forEach(function(g){
+  var bs=g.querySelectorAll('[role=tab]'),ps=g.querySelectorAll('[role=tabpanel]');
+  bs.forEach(function(b,i){b.addEventListener('click',function(){
+   bs.forEach(function(x,j){x.setAttribute('aria-selected',i===j);ps[j].hidden=i!==j});
+   b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  })});
+ });
+ var l=document.getElementById('lupa');
+ if(l&&l.showModal){var im=l.querySelector('img');
+  document.querySelectorAll('[data-lupa]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();im.src=a.getAttribute('href');im.alt=a.querySelector('img').alt;l.showModal()})});
+  l.addEventListener('click',function(e){if(e.target!==im)l.close()});
+ }
+})();
+</script>
+</body>
+</html>

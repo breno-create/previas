@@ -1,0 +1,11 @@
+<section class="dob chamada {{ d.fundo.get('chamada', '') }}{% if d.chamada_com_contato %} com-contato{% endif %}" id="chamada">
+ <div class="w cha-g">
+  <div class="cha-txt">
+   <p class="rot">{{ d.cta_rotulo or 'Orçamento sem compromisso' }}</p>
+   <h2>{{ d.cta_titulo or 'Vamos conversar?' }}</h2>
+   {% if d.cta_texto %}<p class="tit-txt">{{ d.cta_texto }}</p>{% endif %}
+   <div class="topo-acoes"><a class="btn btn-wa btn-g" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}{{ d.botao }}</a>{% if d.micro %}<p class="micro">{{ ic('relogio') }}{{ d.micro }}</p>{% endif %}</div>
+  </div>
+  {% if d.chamada_com_contato %}<div class="cha-ct" id="contato">{% include 'dobras/_contatos.html' %}</div>{% endif %}
+ </div>
+</section>

@@ -1,0 +1,3 @@
+<section class="dob numeros {{ d.fundo.get('numeros', '') }}" id="numeros" aria-label="Números">
+ <ul class="w num-l" style="--n:{{ d.numeros|length }}">{% for n in d.numeros[:4] %}<li><b>{{ n.valor }}</b><span>{{ n.rotulo }}</span></li>{% endfor %}</ul>
+</section>

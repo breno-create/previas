@@ -1,0 +1,17 @@
+<section class="dob avaliacoes {{ d.fundo.get('avaliacoes', '') }}" id="avaliacoes">
+ <div class="w">
+  <div class="tit tit-c"><p class="rot">Avaliações</p><h2>{{ d.avaliacoes_titulo or 'Quem contratou, recomenda' }}</h2></div>
+  {% if d.nota %}<div class="g-resumo">{{ ic('google') }}<div><b class="g-exc">{{ d.nota_rotulo or 'Excelente' }}</b><span class="g-linha"><b>{{ d.nota }}</b>{{ estrelas(5) }}</span>{% if d.total_avaliacoes %}<small>Com base em {{ d.total_avaliacoes }} avaliações no Google</small>{% endif %}</div></div>{% endif %}
+  <ul class="rv-l">
+   {% for r in d.avaliacoes[:6] %}
+   <li class="rv">
+    <div class="rv-top"><span class="rv-av" style="background:{{ r.cor_av }}">{{ r.nome[:1]|upper }}</span><div><b>{{ r.nome }}</b><small>{{ r.quando or 'Avaliação no Google' }}</small></div>{{ ic('google') }}</div>
+    <div class="rv-est">{{ estrelas(r.estrelas or 5) }}{{ ic('check_selo', 'rv-vf') }}</div>
+    <p>{{ r.texto }}</p>
+   </li>
+   {% endfor %}
+  </ul>
+  <p class="rv-dica" aria-hidden="true">{{ ic('seta') }}Arraste para ver mais</p>
+  {% set cta_txt = d.avaliacoes_botao or 'Quero ser atendido também' %}{% include 'dobras/_cta.html' %}
+ </div>
+</section>

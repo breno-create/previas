@@ -1,0 +1,7 @@
+<section class="dob bairros {{ d.fundo.get('bairros', '') }}" id="bairros">
+ <div class="w bai-g">
+  <div class="tit"><p class="rot">{{ d.bairros_rotulo or 'Região atendida' }}</p><h2>{{ d.bairros_titulo or 'Onde atendemos' }}</h2>{% if d.bairros_texto %}<p class="tit-txt">{{ d.bairros_texto }}</p>{% endif %}
+   <a class="bai-pergunta" href="{{ d.wa_link }}" target="_blank" rel="noopener">{{ ic('wa') }}Não achou o seu bairro? Pergunte no WhatsApp</a></div>
+  <ul class="bai-l">{% for b in d.bairros %}<li>{{ ic('pin') }}{{ b }}</li>{% endfor %}</ul>
+ </div>
+</section>

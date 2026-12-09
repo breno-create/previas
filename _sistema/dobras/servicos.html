@@ -1,0 +1,19 @@
+<section class="dob servicos {{ d.fundo.get('servicos', '') }}" id="servicos">
+ <div class="w">
+  <div class="tit"><p class="rot">{{ d.servicos_rotulo or 'Serviços' }}</p><h2>{{ d.servicos_titulo or 'O que fazemos' }}</h2>{% if d.servicos_texto %}<p class="tit-txt">{{ d.servicos_texto }}</p>{% endif %}</div>
+  <ol class="svc-l n{{ d.servicos|length }}">
+   {% for s in d.servicos %}
+   <li class="svc{% if s.foto %} svc-foto{% endif %}{% if loop.first and d.servicos|length in [4, 5, 7] %} svc-1{% endif %}">
+    {% if s.foto %}<img class="svc-img" src="{{ s.foto }}" alt="{{ s.nome }}" loading="lazy">{% endif %}
+    <span class="svc-n" aria-hidden="true">{{ loop.index|romano }}</span>
+    <div class="svc-c">
+     <h3>{{ s.nome }}</h3>
+     {% if s.texto %}<p>{{ s.texto }}</p>{% endif %}
+     {% if s.itens %}<ul class="tags">{% for t in s.itens %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <a class="svc-btn" href="{{ s.link }}" target="_blank" rel="noopener">{{ ic('wa') }}<span>{{ s.botao or d.botao_servico or 'Pedir orçamento' }}</span></a>
+   </li>
+   {% endfor %}
+  </ol>
+ </div>
+</section>
