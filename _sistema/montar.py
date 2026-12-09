@@ -1,8 +1,8 @@
 """Monta uma prévia a partir de uma ficha JSON.
-Uso: python3 montar.py fichas/<arquivo>.json  -> gera p/<slug>/index.html e imprime a mensagem de WhatsApp.
+Uso: python3 montar.py fichas/<arquivo>.json  -> gera <slug>/index.html e imprime a mensagem de WhatsApp.
 Requer: pip install jinja2
 """
-import json, sys, os, re, hashlib, unicodedata, datetime
+import json, sys, os, re, unicodedata, datetime
 from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -11,7 +11,9 @@ RAIZ = os.path.dirname(AQUI)
 
 def slugify(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
+    t = re.sub(r"\b(ltda|me|epp|eireli|s\.?a)\b\.?", " ", t)
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t[:50].rstrip("-")
 
 def texto_botao(hexcor):
     h = hexcor.lstrip("#")
@@ -37,23 +39,22 @@ def main(caminho):
     d["cor_texto_botao"] = texto_botao(d["cor1"])
     d["ano"] = datetime.date.today().year
     d.setdefault("titulo_aba", d.get("nicho", ""))
-    cod = hashlib.sha1((d["nome"] + str(datetime.date.today())).encode()).hexdigest()[:4]
-    slug = d.get("slug") or f"{slugify(d['nome'])}-{cod}"
+    slug = d.get("slug") or slugify(d["nome"])
     d["slug"] = slug
 
     env = Environment(loader=FileSystemLoader(AQUI), autoescape=select_autoescape(["html"]))
     html = env.get_template("molde.html").render(d=d)
-    destino = os.path.join(RAIZ, "p", slug)
+    destino = os.path.join(RAIZ, slug)
     os.makedirs(destino, exist_ok=True)
     open(os.path.join(destino, "index.html"), "w", encoding="utf-8").write(html)
 
-    url = f"https://previa.lexaquila.com.br/p/{slug}/"
+    url = f"https://previa.lexaquila.com.br/{slug}/"
     contato = d.get("contato_nome")
     saud = f"Oi, {contato}, tudo bem?" if contato else "Oi, tudo bem?"
     proposta = (f"{saud} Aqui é o Breno, da Lex Aquila. Vi o site da {d['nome']} e montei, por conta própria, "
                 f"uma prévia de como ele poderia ficar mais moderno e gerar mais pedidos de orçamento pelo WhatsApp: {url}\n\n"
                 f"Se fizer sentido, deixo no ar no domínio de vocês por um valor bem acessível. Posso te explicar em 5 minutos?")
-    saida = {"slug": slug, "url": url, "path": f"p/{slug}/index.html",
+    saida = {"slug": slug, "url": url, "path": f"{slug}/index.html",
              "whatsapp_empresa": num, "link_envio": wa(num, proposta), "mensagem": proposta}
     print(json.dumps(saida, ensure_ascii=False, indent=2))
 
