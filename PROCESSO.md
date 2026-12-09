@@ -1,0 +1,62 @@
+# Processo diário de prévias — Lex Aquila
+
+Responder sempre em português do Brasil, com tabelas e pouco texto. Gastar o mínimo de tokens.
+
+## Objetivo
+Todo dia útil: escolher **5 empresas** com site fraco na Grande São Paulo (DDD 11), montar uma prévia de landing page para cada uma, publicar e entregar ao Breno a mensagem pronta de WhatsApp.
+
+## Onde fica tudo
+| Item | Local |
+|---|---|
+| Repositório | GitHub `breno-create/previas`, branch `main` (publicar via Composio: `GITHUB_COMMIT_MULTIPLE_FILES`) |
+| Molde | `_sistema/molde.html` (Jinja2) |
+| Montagem | `_sistema/montar.py` (`pip install jinja2 --break-system-packages`) |
+| Ficha de exemplo | `fichas/_exemplo.json` |
+| Controle (evita repetir empresa) | `controle.csv` |
+| Endereço público | `https://previa.lexaquila.com.br/p/<slug>/` |
+
+## Regiões (rodar uma por dia, em ordem)
+1. Alphaville / Barueri / Santana de Parnaíba
+2. Granja Viana / Cotia
+3. Moema / Brooklin / Campo Belo (SP)
+4. Morumbi / Vila Nova Conceição / Itaim (SP)
+5. Tatuapé / Anália Franco (SP)
+6. Santo André / São Caetano do Sul
+7. Jundiaí / Atibaia (só se o WhatsApp for DDD 11)
+
+## Nichos (em ordem de prioridade; variar entre os 5 do dia)
+1. Piscinas (construção, reforma, manutenção)
+2. Móveis planejados / marcenaria
+3. Energia solar
+4. Vidraçaria, box e esquadrias
+5. Ar-condicionado (instalação e manutenção)
+6. Paisagismo e jardinagem
+7. Cortinas, persianas e automação residencial
+
+Motivo: o dono atende o próprio WhatsApp, cada cliente vale muito e os sites costumam ser fracos.
+
+## Passo a passo
+1. Ler `controle.csv` e não repetir empresa já registrada.
+2. Buscar no Google Maps (Composio `GOOGLE_MAPS_TEXT_SEARCH`, campos `displayName,formattedAddress,rating,userRatingCount,websiteUri,nationalPhoneNumber,googleMapsUri,businessStatus,id`) por "<nicho> <região>". Só `OPERATIONAL`.
+3. Pré-filtro (sem abrir site): nota ≥ 4,5, ≥ 30 avaliações, tem site, telefone com DDD 11 que pareça celular (9 dígitos começando com 9). Descartar franquias e redes.
+4. Abrir só o site das ~8 melhores (WebFetch) pedindo: textos principais, serviços, cores, URL absoluta do logo, se tem botão de WhatsApp, se parece antigo / ruim no celular, nome do dono se aparecer.
+5. Nota de 0 a 10: avaliações fortes (3) · serviço caro (2) · site fraco (3) · sem botão de WhatsApp (1) · Instagram ativo (1). Escolher as **5 maiores**.
+6. Pegar até 6 avaliações reais com texto (Composio `GOOGLE_MAPS_GET_PLACE_DETAILS`, campo `reviews`). Nunca inventar.
+7. Escrever a ficha JSON de cada uma em `fichas/<slug>.json` seguindo o exemplo.
+8. Rodar `python3 _sistema/montar.py fichas/<arquivo>.json` → gera `p/<slug>/index.html` e a mensagem.
+9. Publicar em **um único commit**: as 5 páginas + 5 fichas + `controle.csv` atualizado.
+10. Apagar (no mesmo commit) as pastas `p/` com mais de 15 dias e status diferente de `fechou`.
+
+## Regras de copy
+- Se o texto do site atual for bom: **aproveitar** e só melhorar (títulos mais claros, foco em benefício, chamada para o WhatsApp).
+- Se for fraco: reescrever com as informações reais da empresa.
+- Título com benefício + `<em>` no trecho principal. Subtítulo com serviço + região.
+- Nunca inventar números, anos de mercado, garantias ou depoimentos. Sem dado = tirar o item.
+- Botões levam ao WhatsApp **da própria empresa**.
+- Cor 1 = cor principal do logo/site (se for muito clara, usar um tom mais escuro dela). Cor 2 = cor de apoio.
+
+## Entrega ao Breno (resposta final)
+Tabela: empresa · nicho · cidade · nota/avaliações · por que foi escolhida · link da prévia · **link de envio** (o `link_envio` do script, que abre o WhatsApp da empresa já com a mensagem). Mensagem assinada "Breno, da Lex Aquila".
+
+## controle.csv
+Colunas: `data,slug,empresa,nicho,regiao,whatsapp,url,status` (status: enviado / respondeu / fechou / descartado).
